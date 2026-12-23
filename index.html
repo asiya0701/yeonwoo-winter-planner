@@ -474,7 +474,7 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('active',s.id===t));renderAll()});
 function renderAll(){addLinks();renderTrend();renderDays();renderRewards();renderToday();renderSched();renderMats();renderBooks();renderStats()}
 /* 기기 간 동기화 */
-const SYNC_URL='여기에_웹앱_URL_붙여넣기';
+const SYNC_URL='https://script.google.com/macros/s/AKfycbzwaD0uOe5-KOuEKkeLrmOkVkZhK1C3JRhvnoyOCYnckyb-7Ctyk5Bh8V1rzPXbJMC2/exec';
 const SKEY=KEY+'_sync',PKEY=KEY+'_pw';
 let syncAt=Number(localStorage.getItem(SKEY))||null,timer=null,pushing=false,dirty=false;
 function syncOn(){return /^https:\/\/script\.google\.com\//.test(SYNC_URL)}
