@@ -1,28 +1,523 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>연우의 예비중1 겨울방학 학습 플래너</title>
-  <style>
-    :root{--purple:#6366f1}*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-    header{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:18px 16px 0}.wrap{max-width:760px;margin:auto}h1{font-size:1.25rem;margin:0 0 4px}header p{margin:0 0 10px;font-size:.85rem;opacity:.9}nav{display:flex}nav button{flex:1;border:0;border-bottom:3px solid transparent;background:none;color:#fff;padding:10px 4px;cursor:pointer}nav button.active{border-bottom-color:#fff;font-weight:700}
-    main{max-width:760px;margin:auto;padding:16px}.tab{display:none}.tab.active{display:block}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px #0001}h2{font-size:1.05rem;margin:0 0 12px}.datebar{display:flex;align-items:center;justify-content:space-between}button{border:0;border-radius:9px;padding:8px 12px;cursor:pointer}.primary{background:var(--purple);color:#fff}.navbtn{background:#eef2ff;color:var(--purple)}.pct{font-size:2rem;font-weight:800;color:var(--purple)}.bar{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:8px 0}.fill{height:100%;background:linear-gradient(90deg,#6366f1,#22c55e)}
-    .item{display:flex;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid #f0f0f0}.item input{width:22px;height:22px;accent-color:var(--purple)}.item.checked span:last-child{text-decoration:line-through;color:#6b7280}.time{width:82px;color:#6b7280;font-size:.78rem}.chip{color:#fff;border-radius:99px;padding:2px 8px;font-size:.72rem}.field{margin-bottom:10px}.field label{display:block;color:#6b7280;font-size:.85rem;margin-bottom:4px}input[type=text],textarea,select{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:9px;font-size:.95rem}textarea{min-height:60px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:9px 6px;border-bottom:1px solid #eee;text-align:left}.msg{color:#6b7280}@media(max-width:520px){.grid{grid-template-columns:1fr}.time{width:68px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연우의 예비중1 겨울방학 학습 플래너</title>
+<style>
+:root{--math:#3b82f6;--eng:#10b981;--kor:#f59e0b;--life:#9ca3af;--bg:#f5f7fb;--text:#1f2937;--sub:#6b7280;--main:#6366f1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:20px 16px 0}
+header h1{font-size:1.3rem}
+header p{font-size:.85rem;opacity:.9;margin-bottom:12px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:760px;margin:0 auto}
+header .inner{max-width:760px;margin:0 auto}
+nav button{flex:1;min-width:54px;background:transparent;border:none;color:#fff;opacity:.75;padding:10px 6px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer}
+nav button.active{opacity:1;border-bottom-color:#fff;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.active{display:block}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:1.05rem;margin-bottom:10px}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.datebar strong{font-size:1.05rem;text-align:center;flex:1}
+.btn{border:none;background:#eef2ff;color:var(--main);padding:8px 12px;border-radius:10px;font-size:.9rem;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--main);color:#fff}
+.btn.danger{background:#fee2e2;color:#dc2626}
+.btn.sm{padding:4px 8px;font-size:.8rem;margin:1px}
+.pct{font-size:2rem;font-weight:800;color:var(--main)}
+.bar{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:linear-gradient(90deg,#6366f1,#22c55e);transition:width .3s}
+.msg{color:var(--sub);font-size:.9rem}
+.item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.item:last-child{border-bottom:none}
+.item input{width:22px;height:22px;accent-color:var(--main);flex-shrink:0}
+.item .dot{width:22px;flex-shrink:0;text-align:center;color:#d1d5db}
+.item.rest{opacity:.5;cursor:default}
+.item.checked .task{text-decoration:line-through;color:var(--sub)}
+.time{font-size:.78rem;color:var(--sub);width:86px;flex-shrink:0}
+.chip{color:#fff;font-size:.72rem;padding:2px 8px;border-radius:99px;flex-shrink:0;font-weight:700;white-space:nowrap}
+.task{flex:1;font-size:.95rem}
+.task small{display:block;color:var(--sub);font-size:.78rem}
+.todo{background:#fef3c7;color:#b45309;padding:1px 6px;border-radius:6px;font-weight:600;font-size:.8rem}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:.85rem;color:var(--sub);margin-bottom:4px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:9px;font-size:.95rem;font-family:inherit;background:#fff}
+textarea{min-height:60px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.seg button.active{background:var(--main);color:#fff}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:8px 6px;border-bottom:1px solid #f0f0f0;text-align:left;vertical-align:middle}
+th{color:var(--sub);font-weight:600;font-size:.8rem}
+.mat{border:1px solid #eef0f4;border-radius:12px;padding:12px;margin-bottom:10px}
+.mat-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.book{border-bottom:1px solid #f0f0f0;padding:10px 0;display:flex;justify-content:space-between;gap:8px}
+.book small{color:var(--sub)}
+.stars{color:#f59e0b}
+.week{display:flex;gap:6px}
+.week>div{flex:1;display:flex;flex-direction:column;align-items:center;font-size:.72rem;color:var(--sub)}
+.bw{height:100px;width:100%;display:flex;align-items:flex-end;background:#f8fafc;border-radius:6px}
+.b{width:100%;background:var(--main);border-radius:6px 6px 0 0;min-height:2px}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat div{background:#f8fafc;border-radius:10px;padding:12px;text-align:center;font-size:.85rem;color:var(--sub)}
+.stat b{display:block;font-size:1.4rem;color:var(--main)}
+.tip{background:#f0f9ff;border-left:4px solid #38bdf8;padding:12px;border-radius:8px;font-size:.88rem;color:#334155}
+.tip ul{padding-left:18px;margin-top:4px}
+@media(max-width:520px){.grid3,.grid2{grid-template-columns:1fr}.time{width:68px}}
+.go{display:inline-block;margin-top:4px;padding:5px 10px;border-radius:8px;background:#eef2ff;color:var(--main);font-size:.8rem;font-weight:700;text-decoration:none}
+.day{border-bottom:1px solid #f0f0f0}.day summary{padding:12px 2px;cursor:pointer}.day summary small{color:var(--sub);margin-left:6px}.day>div{padding:0 4px 12px 18px;font-size:.9rem}
+.btn:disabled{opacity:.35;cursor:default}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.75rem}.badges div{background:#eef2ff;border-radius:10px;padding:10px 4px}.badges b{display:block;font-size:1.6rem}.badges .off{opacity:.3;filter:grayscale(1)}
+#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--main);color:#fff;font-weight:800;font-size:1.3rem;padding:10px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}
+</style>
 </head>
 <body>
-<header><div class="wrap"><h1>연우의 예비중1 겨울방학 학습 플래너</h1><p>매일 체크하고, 꾸준히 쌓아가요!</p><nav><button class="active" data-tab="today">오늘</button><button data-tab="schedule">시간표</button><button data-tab="books">독서기록</button><button data-tab="stats">현황</button></nav></div></header>
+<header><div class="inner">
+  <h1>연우의 예비중1 겨울방학 학습 플래너</h1>
+  <p>매일 체크하고, 꾸준히 쌓아가요! <span id="syncState"></span></p>
+</div>
+  <nav id="tabs">
+    <button data-t="today" class="active">오늘</button>
+    <button data-t="sched">시간표</button>
+    <button data-t="mats">교재</button>
+    <button data-t="books">독서기록</button>
+    <button data-t="stats">현황</button>
+    <button data-t="reward">보상</button>
+  </nav>
+</header>
+
 <main>
-<section id="today" class="tab active"><div class="card datebar"><button class="navbtn" id="prev">◀</button><strong id="date"></strong><button class="navbtn" id="next">▶</button><button class="primary" id="todayBtn">오늘</button></div><div class="card"><span class="pct" id="pct">0%</span><div class="bar"><div class="fill" id="fill" style="width:0"></div></div><div class="msg" id="msg"></div></div><div class="card"><h2>오늘의 체크리스트</h2><div id="checklist"></div></div><div class="card"><h2>오늘의 기록</h2><div class="grid"><div class="field"><label>단꿈e 수학</label><input type="text" data-field="math" placeholder="예: 3강"></div><div class="field"><label>워드마스터</label><input type="text" data-field="word" placeholder="예: Day 2"></div><div class="field"><label>기초 문법</label><input type="text" data-field="grammar" placeholder="예: 1과"></div><div class="field"><label>비문학</label><input type="text" data-field="bimun" placeholder="예: 지문 2개"></div></div><div class="field"><label>독서 쪽수</label><input type="text" data-field="pages" inputmode="numeric" placeholder="예: 40"></div><div class="field"><label>아이 한 줄 소감</label><textarea data-field="memo"></textarea></div><div class="field"><label>부모님 한마디</label><textarea data-field="parent"></textarea></div></div></section>
-<section id="schedule" class="tab"><div class="card"><h2>평일 학습 시간표</h2><table class="table" id="scheduleTable"></table></div></section>
-<section id="books" class="tab"><div class="card"><h2>읽은 책 기록하기</h2><div class="grid"><div class="field"><label>책 제목</label><input id="bookTitle" type="text"></div><div class="field"><label>지은이</label><input id="bookAuthor" type="text"></div></div><div class="field"><label>별점</label><select id="bookRate"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div><div class="field"><label>한 줄 감상</label><textarea id="bookReview"></textarea></div><button class="primary" id="addBook">기록 추가</button></div><div class="card"><h2>나의 책장</h2><div id="bookList"></div></div></section>
-<section id="stats" class="tab"><div class="card"><h2>누적 현황</h2><div id="statsBox" class="grid"></div></div></section>
+<!-- 오늘 -->
+<section id="today" class="tab active">
+  <div class="card datebar">
+    <button class="btn" id="prevDay">◀</button>
+    <strong id="dateLabel"></strong>
+    <button class="btn" id="nextDay">▶</button>
+    <button class="btn primary" id="goToday">오늘</button>
+  </div>
+  <div class="card">
+    <span class="pct" id="pct">0%</span>
+    <div class="bar"><div class="fill" id="fill" style="width:0"></div></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="card">
+    <h2>오늘의 체크리스트</h2>
+    <div id="checklist"></div>
+  </div>
+  <div class="card" id="record">
+    <h2>오늘의 기록</h2>
+    <div class="grid3">
+      <div class="field"><label>단꿈e 수학 (몇 강까지?)</label><input type="text" data-f="math"></div>
+      <div class="field"><label>워드마스터 (Day/단계)</label><input type="text" data-f="word"></div>
+      <div class="field"><label>기초 문법 (몇 과까지?)</label><input type="text" data-f="grammar"></div>
+      <div class="field"><label>비문학 (지문 몇 개, 어디까지?)</label><input type="text" data-f="bimun"></div>
+      <div class="field"><label>독서 (읽은 쪽수)</label><input type="text" data-f="pages" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label>오늘 한 줄 소감 (아이)</label><textarea data-f="memo" placeholder="오늘 어려웠던 것, 잘한 것"></textarea></div>
+    <div class="field"><label>부모님 한마디</label><textarea data-f="parent" placeholder="칭찬이나 응원 한마디"></textarea></div>
+  </div>
+</section>
+
+<!-- 시간표 -->
+<section id="sched" class="tab">
+  <div class="card">
+    <div class="seg" id="segDay">
+      <button class="btn" data-d="weekday">평일</button>
+      <button class="btn" data-d="saturday">토요일</button>
+      <button class="btn" data-d="sunday">일요일</button>
+      <button class="btn primary" id="editBtn" style="margin-left:auto">시간표 편집</button>
+    </div>
+    <div class="tablewrap"><table id="schedTable"></table></div>
+    <button class="btn" id="addRow" style="margin-top:10px;display:none">+ 항목 추가</button>
+    <p class="msg" style="margin-top:10px">'체크'에 표시한 항목만 오늘 체크리스트와 달성률에 들어가요.</p>
+  </div>
+</section>
+
+<!-- 교재 -->
+<section id="mats" class="tab">
+  <div class="card">
+    <h2>사용 교재 · 앱</h2>
+    <div id="matList"></div>
+    <p class="msg">이름을 입력하면 '확정'으로 바뀌고 시간표와 체크리스트에 자동으로 반영돼요.</p>
+  </div>
+  <div class="card tip">
+    <b>미정 교재 고를 때 확인할 점</b>
+    <ul>
+      <li>영어 기초 문법서: 아이가 서점에서 직접 훑어보고 설명이 쉽게 읽히는 책인지, 한 과 분량이 하루 30~40분 안에 끝나는지</li>
+      <li>비문학 문제집: 예비중·초6 수준인지, 지문이 너무 길지 않아서 하루 1~2개를 부담 없이 풀 수 있는지</li>
+      <li>둘 다 방학 기간(약 8~9주) 안에 끝낼 수 있는 분량인지</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 독서기록 -->
+<section id="books" class="tab">
+  <div class="card">
+    <h2>읽은 책 기록하기</h2>
+    <div class="grid2">
+      <div class="field"><label>책 제목</label><input type="text" id="bTitle"></div>
+      <div class="field"><label>지은이</label><input type="text" id="bAuthor"></div>
+      <div class="field"><label>읽기 시작한 날</label><input type="date" id="bStart"></div>
+      <div class="field"><label>다 읽은 날</label><input type="date" id="bEnd"></div>
+    </div>
+    <div class="field"><label>별점</label>
+      <select id="bRate"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+    </div>
+    <div class="field"><label>한 줄 감상</label><textarea id="bReview" placeholder="가장 기억에 남는 장면이나 생각"></textarea></div>
+    <button class="btn primary" id="addBook">기록 추가</button>
+  </div>
+  <div class="card">
+    <h2>나의 책장 <span id="bookCount" class="msg"></span></h2>
+    <div id="bookList"></div>
+  </div>
+</section>
+
+<!-- 현황 -->
+<section id="stats" class="tab">
+  <div class="card">
+    <h2>최근 7일 달성률</h2>
+    <div class="week" id="weekBars"></div>
+  </div>
+  <div class="card">
+    <h2>주간 추이 분석</h2>
+    <div id="trend"></div>
+  </div>
+  <div class="card">
+    <h2>일일 기록</h2>
+    <div id="dayList"></div>
+    <div class="datebar" id="weekNav" style="margin-top:10px"><button class="btn" id="olderWeek">◀ 이전 주</button><strong id="weekLabel"></strong><button class="btn" id="newerWeek">다음 주 ▶</button></div>
+  </div>
+  <div class="card">
+    <h2>방학 누적 현황</h2>
+    <div class="stat" id="statBox"></div>
+  </div>
+  <div class="card">
+    <h2>데이터 관리</h2>
+    <p class="msg" style="margin-bottom:10px">기록은 구글 드라이브를 통해 모든 기기에 자동으로 맞춰져요. 그래도 가끔 내보내기로 백업해두세요.</p>
+    <button class="btn" id="exportBtn">내보내기</button>
+    <label class="btn" style="display:inline-block">불러오기<input type="file" id="importFile" accept=".json" hidden></label>
+    <button class="btn danger" id="resetBtn">전체 초기화</button>
+  </div>
+</section>
+<section id="reward" class="tab">
+  <div class="card" id="levelBox"></div>
+  <div class="card"><h2>배지</h2><div class="badges" id="badgeList"></div></div>
+  <div class="card"><h2>보상 상점</h2><div id="shop"></div></div>
+  <div class="card"><h2>사용 기록</h2><div id="spentList"></div></div>
+  <details class="card"><summary><b>부모님 설정</b></summary>
+    <div class="grid2" style="margin:10px 0"><input type="text" id="rName" placeholder="보상 이름"><input type="text" id="rCost" inputmode="numeric" placeholder="필요한 포인트"></div>
+    <button class="btn primary" id="addReward">보상 추가</button>
+    <div id="rewardEdit"></div>
+  </details>
+</section>
 </main>
+<div id="toast" role="status"></div>
+
 <script>
-const KEY='yeonwoo-planner-v1',$=s=>document.querySelector(s),fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;let cur=new Date(),data={logs:{},books:[]};try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}const save=()=>localStorage.setItem(KEY,JSON.stringify(data)),log=()=>data.logs[fmt(cur)]||(data.logs[fmt(cur)]={checks:{},fields:{}});const rows=[['09:00~10:00','수학','단꿈e 수학 인강 듣기'],['10:00~10:40','수학','강의 문제 풀기 · 채점'],['11:00~11:30','영어','워드마스터 오늘 분량'],['11:30~12:10','영어','기초 문법 공부'],['13:30~14:30','국어','독서 1시간'],['16:00~16:40','수학','틀린 문제 다시 풀기'],['16:40~17:10','국어','비문학 지문 풀기'],['19:30~19:50','영어','워드마스터 복습']];
-function render(){const names=['일','월','화','수','목','금','토'];$('#date').textContent=`${cur.getMonth()+1}월 ${cur.getDate()}일 (${names[cur.getDay()]})`;const L=log();$('#checklist').innerHTML=rows.map((r,i)=>`<label class="item ${L.checks[i]?'checked':''}"><input type="checkbox" data-id="${i}" ${L.checks[i]?'checked':''}><span class="time">${r[0]}</span><span class="chip" style="background:${r[1]==='수학'?'#3b82f6':r[1]==='영어'?'#10b981':'#f59e0b'}">${r[1]}</span><span>${r[2]}</span></label>`).join('');const done=rows.filter((r,i)=>L.checks[i]).length,p=Math.round(done/rows.length*100);$('#pct').textContent=p+'%';$('#fill').style.width=p+'%';$('#msg').textContent=p===100?'★ 오늘 계획 완료! 정말 잘했어요!':p?'하나씩 해내고 있어요. 조금만 더!':'오늘도 시작해볼까요?';document.querySelectorAll('[data-field]').forEach(el=>el.value=L.fields[el.dataset.field]||'');$('#scheduleTable').innerHTML='<tr><th>시간</th><th>과목</th><th>할 일</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');$('#bookList').innerHTML=data.books.length?data.books.map(b=>`<div class="card"><b>${b.title}</b> <small>${b.author}</small><br><span style="color:#f59e0b">${'★'.repeat(b.rate)}</span><br>${b.review}</div>`).join(''):'<p class="msg">아직 기록이 없어요.</p>';const perfect=Object.values(data.logs).filter(x=>x.checks&&rows.every((r,i)=>x.checks[i])).length;$('#statsBox').innerHTML=`<div class="card"><b>${perfect}일</b><br>완료한 날</div><div class="card"><b>${data.books.length}권</b><br>읽은 책</div>`}
-document.querySelector('nav').addEventListener('click',e=>{if(!e.target.dataset.tab)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===e.target));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('active',s.id===e.target.dataset.tab))});$('#checklist').addEventListener('change',e=>{if(e.target.dataset.id!==undefined){log().checks[e.target.dataset.id]=e.target.checked;save();render()}});document.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',()=>{log().fields[el.dataset.field]=el.value;save()}));$('#prev').onclick=()=>{cur.setDate(cur.getDate()-1);render()};$('#next').onclick=()=>{cur.setDate(cur.getDate()+1);render()};$('#todayBtn').onclick=()=>{cur=new Date();render()};$('#addBook').onclick=()=>{const title=$('#bookTitle').value.trim();if(!title)return alert('책 제목을 입력해주세요');data.books.unshift({title,author:$('#bookAuthor').value,rate:+$('#bookRate').value,review:$('#bookReview').value});$('#bookTitle').value=$('#bookAuthor').value=$('#bookReview').value='';save();render()};render();
+const KEY='prem1_winter_planner_v1';
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUBJ={math:{name:'수학',color:'var(--math)'},eng:{name:'영어',color:'var(--eng)'},kor:{name:'국어',color:'var(--kor)'},life:{name:'생활',color:'var(--life)'}};
+const DAYNAME={weekday:'평일',saturday:'토요일',sunday:'일요일'};
+const WK=['일','월','화','수','목','금','토'];
+
+function defaults(){
+  const r=(time,subject,task,study,mat)=>({id:uid(),time,subject,task,study:!!study,mat:mat||''});
+  return{
+    materials:[
+      {id:'m_math',subject:'math',kind:'수학 인강',name:'단꿈e 수학 인강',status:'done',note:'중1-1 과정 차례대로'},
+      {id:'m_word',subject:'eng',kind:'영어 단어 앱',name:'워드마스터 중등 BASIC (학습앱)',status:'done',note:'매일 정해진 분량'},
+      {id:'m_gram',subject:'eng',kind:'영어 기초 문법서',name:'',status:'todo',note:''},
+      {id:'m_read',subject:'kor',kind:'독서',name:'자유 독서',status:'done',note:'다 읽으면 독서기록 탭에 기록'},
+      {id:'m_bimun',subject:'kor',kind:'국어 비문학 문제집',name:'',status:'todo',note:''}
+    ],
+    schedule:{
+      weekday:[
+        r('08:00~09:00','life','기상 · 아침식사',0),
+        r('09:00~10:00','math','단꿈e 인강 듣기 (1~2강)',1,'m_math'),
+        r('10:00~10:40','math','강의 문제 풀기 + 채점',1,'m_math'),
+        r('10:40~11:00','life','휴식',0),
+        r('11:00~11:30','eng','워드마스터 오늘 분량 외우기',1,'m_word'),
+        r('11:30~12:10','eng','기초 문법 1과 공부',1,'m_gram'),
+        r('12:10~13:30','life','점심 · 자유시간',0),
+        r('13:30~14:30','kor','독서 1시간',1,'m_read'),
+        r('14:30~16:00','life','운동 · 취미 · 외출',0),
+        r('16:00~16:40','math','틀린 문제 다시 풀기',1,'m_math'),
+        r('16:40~17:10','kor','비문학 지문 1~2개 풀기',1,'m_bimun'),
+        r('17:10~19:30','life','자유시간 · 저녁',0),
+        r('19:30~19:50','eng','워드마스터 오늘 단어 복습',1,'m_word'),
+        r('20:00~20:10','life','체크리스트 확인하기',1)
+      ],
+      saturday:[
+        r('09:00~10:30','math','밀린 강의 보충 / 이번 주 오답 복습',1,'m_math'),
+        r('10:30~11:00','eng','워드마스터 이번 주 단어 누적 복습',1,'m_word'),
+        r('11:00~11:40','eng','이번 주 문법 복습',1,'m_gram'),
+        r('14:00~15:00','kor','독서',1,'m_read'),
+        r('저녁','life','다음 주 계획 확인 (부모님과 함께)',1)
+      ],
+      sunday:[
+        r('하루 종일','life','푹 쉬는 날',0),
+        r('자유','kor','읽고 싶은 책 자유롭게 읽기 (선택)',0,'m_read')
+      ]
+    },
+    logs:{},books:[]
+  };
+}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){return defaults()}}
+function keepRows(){const t=fmt(new Date());Object.keys(S.logs).forEach(k=>{const L=S.logs[k];if(k===t||(k<t&&!L.rows)){const [y,m,d]=k.split('-').map(Number);L.rows=S.schedule[dayType(new Date(y,m-1,d))].map(r=>({...r}))}})}
+function rowsFor(d){const k=fmt(d),L=S.logs[k];return k<fmt(new Date())&&L&&L.rows?L.rows:S.schedule[dayType(d)]}
+function save(){keepRows();localStorage.setItem(KEY,JSON.stringify(S));queuePush()}
+
+function addLinks(){const m=S.materials.find(x=>x.id==='m_gram');if(m&&m.url===undefined)m.url=EBS_GRAM}
+let S=load(), cur=new Date(), schedDay='weekday', editMode=false;
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayType=d=>{const g=d.getDay();return g===0?'sunday':g===6?'saturday':'weekday'};
+function log(k){if(!S.logs[k])S.logs[k]={checks:{},math:'',word:'',pages:'',memo:'',parent:''};return S.logs[k]}
+function matLabel(id){const m=S.materials.find(x=>x.id===id);if(!m)return'';if(m.status==='todo'||!m.name)return`<span class="todo">${esc(m.kind)} 미정</span>`;return esc(m.name)}
+const EBS_GRAM='https://mid.ebs.co.kr/course/view?courseId=100006253';
+function goLink(id){const m=S.materials.find(x=>x.id===id),u=String(m&&m.url||'').trim();return /^https?:\/\//i.test(u)?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">▶ 바로가기</a>`:''}
+function chip(s){return`<span class="chip" style="background:${SUBJ[s].color}">${SUBJ[s].name}</span>`}
+function rate(d){const rows=rowsFor(d).filter(r=>r.study);if(!rows.length)return null;const L=S.logs[fmt(d)];if(!L)return 0;return Math.round(rows.filter(r=>L.checks[r.id]).length/rows.length*100)}
+function prev(f){const k=fmt(cur);const ks=Object.keys(S.logs).filter(x=>x<k&&S.logs[x][f]).sort();return ks.length?S.logs[ks[ks.length-1]][f]:''}
+
+/* 오늘 */
+function renderToday(){
+  const k=fmt(cur),t=dayType(cur),L=log(k);
+  $('#dateLabel').textContent=`${cur.getMonth()+1}월 ${cur.getDate()}일 (${WK[cur.getDay()]}) · ${DAYNAME[t]}`;
+  $('#checklist').innerHTML=rowsFor(cur).map(r=>r.study?
+    `<label class="item ${L.checks[r.id]?'checked':''}"><input type="checkbox" data-id="${r.id}" ${L.checks[r.id]?'checked':''}>
+      <span class="time">${esc(r.time)}</span>${chip(r.subject)}<span class="task">${esc(r.task)}${r.mat?`<small>${matLabel(r.mat)}</small>${goLink(r.mat)}`:''}</span></label>`:
+    `<div class="item rest"><span class="dot">·</span><span class="time">${esc(r.time)}</span>${chip(r.subject)}<span class="task">${esc(r.task)}</span></div>`).join('');
+  const p=rate(cur);
+  $('#pct').textContent=p===null?'쉬는 날':p+'%';
+  $('#fill').style.width=(p||0)+'%';
+  $('#msg').textContent=p===null?'오늘은 푹 쉬어요!':p===100?'★ 오늘 계획 완료! 정말 잘했어요!':p>=70?'거의 다 왔어요, 조금만 더!':p>0?'좋은 출발이에요. 하나씩 해봐요.':'오늘도 시작해볼까요?';
+  document.querySelectorAll('#record [data-f]').forEach(el=>{el.value=L[el.dataset.f]||''});
+  const pm=prev('math'),pw=prev('word');
+  $('[data-f=math]').placeholder=pm?`지난번: ${pm}`:'예: 3강';
+  $('[data-f=word]').placeholder=pw?`지난번: ${pw}`:'예: Day 2';
+  $('[data-f=pages]').placeholder='예: 40';
+  const pg=prev('grammar'),pn=prev('bimun');
+  $('[data-f=grammar]').placeholder=pg?`지난번: ${pg}`:'예: 1과';
+  $('[data-f=bimun]').placeholder=pn?`지난번: ${pn}`:'예: 지문 2개';
+}
+$('#checklist').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;initRewards();const before=score().total;log(fmt(cur)).checks[id]=e.target.checked;save();renderToday();const gain=score().total-before;if(gain>0)toast(`+${gain}P`)});
+$('#record').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;log(fmt(cur))[f]=e.target.value;save()});
+$('#prevDay').onclick=()=>{cur.setDate(cur.getDate()-1);renderAll()};
+$('#nextDay').onclick=()=>{cur.setDate(cur.getDate()+1);renderAll()};
+$('#goToday').onclick=()=>{cur=new Date();renderAll()};
+
+/* 시간표 */
+function renderSched(){
+  document.querySelectorAll('#segDay [data-d]').forEach(b=>b.classList.toggle('active',b.dataset.d===schedDay));
+  $('#editBtn').textContent=editMode?'편집 완료':'시간표 편집';
+  $('#addRow').style.display=editMode?'inline-block':'none';
+  const rows=S.schedule[schedDay];
+  if(!editMode){
+    $('#schedTable').innerHTML='<tr><th>시간</th><th>과목</th><th>할 일</th></tr>'+rows.map(r=>
+      `<tr style="${r.study?'':'opacity:.5'}"><td>${esc(r.time)}</td><td>${chip(r.subject)}</td><td>${esc(r.task)}${r.mat?`<br><small style="color:var(--sub)">${matLabel(r.mat)}</small><br>${goLink(r.mat)}`:''}</td></tr>`).join('');
+  }else{
+    const opts=sel=>'<option value="">(교재 없음)</option>'+S.materials.map(m=>`<option value="${m.id}" ${m.id===sel?'selected':''}>${esc(m.name||m.kind+' (미정)')}</option>`).join('');
+    $('#schedTable').innerHTML='<tr><th>시간</th><th>과목</th><th>할 일 / 교재</th><th>체크</th><th></th></tr>'+rows.map((r,i)=>
+      `<tr data-i="${i}"><td><input type="text" data-k="time" value="${esc(r.time)}" style="min-width:95px"></td>
+      <td><select data-k="subject" style="min-width:70px">${Object.keys(SUBJ).map(s=>`<option value="${s}" ${s===r.subject?'selected':''}>${SUBJ[s].name}</option>`).join('')}</select></td>
+      <td><input type="text" data-k="task" value="${esc(r.task)}" style="min-width:150px"><select data-k="mat" style="margin-top:4px">${opts(r.mat)}</select></td>
+      <td><input type="checkbox" data-k="study" ${r.study?'checked':''}></td>
+      <td style="white-space:nowrap"><button class="btn sm" data-up="${i}">↑</button><button class="btn sm" data-down="${i}">↓</button><button class="btn danger sm" data-del="${i}">삭제</button></td></tr>`).join('');
+  }
+}
+$('#segDay').addEventListener('click',e=>{if(e.target.dataset.d){schedDay=e.target.dataset.d;renderSched()}});
+$('#editBtn').onclick=()=>{editMode=!editMode;renderSched();renderToday()};
+$('#addRow').onclick=()=>{S.schedule[schedDay].push({id:uid(),time:'',subject:'math',task:'새 할 일',study:true,mat:''});save();renderSched()};
+$('#schedTable').addEventListener('change',e=>{const tr=e.target.closest('tr');const k=e.target.dataset.k;if(!tr||!k)return;
+  const r=S.schedule[schedDay][tr.dataset.i];r[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;save()});
+$('#schedTable').addEventListener('click',e=>{const d=e.target.dataset,rows=S.schedule[schedDay];
+  if(d.del!==undefined){if(confirm('이 항목을 삭제할까요?'))rows.splice(+d.del,1)}
+  else if(d.up!==undefined&&+d.up>0){const i=+d.up;[rows[i-1],rows[i]]=[rows[i],rows[i-1]]}
+  else if(d.down!==undefined&&+d.down<rows.length-1){const i=+d.down;[rows[i+1],rows[i]]=[rows[i],rows[i+1]]}
+  else return;save();renderSched()});
+
+/* 교재 */
+function renderMats(){
+  $('#matList').innerHTML=S.materials.map((m,i)=>`<div class="mat" data-i="${i}">
+    <div class="mat-head">${chip(m.subject)}<strong>${esc(m.kind)}</strong>${m.status==='todo'?'<span class="todo">미정</span>':'<span style="color:#16a34a;font-weight:700;font-size:.85rem">✔ 확정</span>'}</div>
+    <div class="grid2"><div class="field"><label>교재 / 앱 이름</label><input type="text" data-k="name" value="${esc(m.name)}" placeholder="정해지면 입력하세요"></div>
+    <div class="field"><label>상태</label><select data-k="status"><option value="done" ${m.status==='done'?'selected':''}>확정</option><option value="todo" ${m.status==='todo'?'selected':''}>미정</option></select></div></div>
+    <div class="field"><label>메모 (하루 분량, 목표 등)</label><input type="text" data-k="note" value="${esc(m.note)}"></div>
+    <div class="field"><label>바로가기 주소 (강의·앱 URL)</label><input type="text" data-k="url" value="${esc(m.url)}" placeholder="https://... 붙여넣기">${goLink(m.id)}</div></div>`).join('');
+}
+$('#matList').addEventListener('change',e=>{const box=e.target.closest('.mat'),k=e.target.dataset.k;if(!box||!k)return;
+  const m=S.materials[box.dataset.i];m[k]=e.target.value;
+  if(k==='name'){m.status=m.name.trim()?'done':'todo'}
+  save();renderMats();renderToday();renderSched()});
+
+/* 독서기록 */
+function renderBooks(){
+  $('#bookCount').textContent=`(총 ${S.books.length}권)`;
+  $('#bookList').innerHTML=S.books.length?S.books.map((b,i)=>`<div class="book"><div><b>${esc(b.title)}</b> <small>${esc(b.author)}</small><br>
+    <span class="stars">${'★'.repeat(b.rate)}</span> <small>${esc(b.start)} ~ ${esc(b.end)}</small><br>${esc(b.review)}</div>
+    <button class="btn danger sm" data-bdel="${i}">삭제</button></div>`).join(''):'<p class="msg">아직 기록이 없어요. 첫 책을 기록해보세요!</p>';
+}
+$('#addBook').onclick=()=>{const t=$('#bTitle').value.trim();if(!t){alert('책 제목을 입력해주세요');return}
+  S.books.unshift({title:t,author:$('#bAuthor').value,start:$('#bStart').value,end:$('#bEnd').value,rate:+$('#bRate').value,review:$('#bReview').value});
+  ['#bTitle','#bAuthor','#bStart','#bEnd','#bReview'].forEach(s=>$(s).value='');save();renderBooks();renderStats()};
+$('#bookList').addEventListener('click',e=>{const i=e.target.dataset.bdel;if(i!==undefined&&confirm('삭제할까요?')){S.books.splice(+i,1);save();renderBooks();renderStats()}});
+
+/* 현황 */
+function renderStats(){
+  const days=[];for(let i=6;i>=0;i--){const d=new Date(cur);d.setDate(d.getDate()-i);days.push(d)}
+  $('#weekBars').innerHTML=days.map(d=>{const p=rate(d);return`<div><span>${p===null?'휴식':p+'%'}</span>
+    <div class="bw"><div class="b" style="height:${p||0}%;${p===100?'background:#22c55e':''}"></div></div>
+    <span>${d.getMonth()+1}/${d.getDate()}(${WK[d.getDay()]})</span></div>`}).join('');
+  let perfect=0,pages=0;
+  Object.keys(S.logs).forEach(k=>{const [y,m,dd]=k.split('-').map(Number);if(rate(new Date(y,m-1,dd))===100)perfect++;pages+=parseInt(S.logs[k].pages)||0});
+  let streak=0;const d=new Date(cur);
+  for(let i=0;i<120;i++){const p=rate(d);if(p===null){d.setDate(d.getDate()-1);continue}if(p===100){streak++;d.setDate(d.getDate()-1)}else if(i===0&&fmt(d)===fmt(new Date())){d.setDate(d.getDate()-1)}else break}
+  const latest=f=>{const ks=Object.keys(S.logs).filter(k=>S.logs[k][f]).sort();return ks.length?S.logs[ks[ks.length-1]][f]:'-'};
+  $('#statBox').innerHTML=`<div><b>${streak}일</b>연속 100% 달성</div><div><b>${perfect}일</b>100% 달성한 날</div>
+    <div><b>${esc(latest('math'))}</b>단꿈e 수학 진도</div><div><b>${esc(latest('word'))}</b>워드마스터 진도</div>
+    <div><b>${pages}쪽</b>누적 독서량</div><div><b>${S.books.filter(b=>b.end).length}권</b>다 읽은 책</div>`;
+}
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`방학플래너_${fmt(new Date())}.json`;a.click()};
+$('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{const old=S;try{const n=JSON.parse(rd.result);if(!valid(n))throw 0;S=n;renderAll();save();alert('불러오기 완료!')}
+    catch(err){S=old;renderAll();alert('플래너에서 내보낸 파일이 아니거나 손상됐어요. 기존 기록은 그대로예요.')}
+    e.target.value=''};rd.readAsText(f)};
+function valid(n){const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);const list=(a,f)=>Array.isArray(a)&&a.every(x=>obj(x)&&(!f||f(x)));
+  const subj=x=>Object.hasOwn(SUBJ,x.subject);
+  return obj(n)&&list(n.materials,subj)&&obj(n.schedule)&&Object.keys(DAYNAME).every(k=>list(n.schedule[k],subj))
+    &&(!n.rewards||list(n.rewards))&&(!n.spent||list(n.spent))&&obj(n.logs)&&Object.values(n.logs).every(L=>obj(L)&&obj(L.checks)&&(!L.rows||list(L.rows,subj)))&&list(n.books)}
+$('#resetBtn').onclick=()=>{if(confirm('연결된 모든 기기의 기록, 포인트, 시간표가 처음 상태로 돌아가요. 계속할까요?')){S=defaults();save();renderAll()}};
+
+/* 주간 추이: 첫 체크한 날부터 집계, 오늘은 체크를 시작한 뒤에 포함 */
+function weekSum(end,first){
+  const sum={done:0,all:0,pages:0,subj:{},miss:{}},today=fmt(new Date());
+  for(let i=0;i<7;i++){const d=new Date(end);d.setDate(d.getDate()-i);const k=fmt(d),L=S.logs[k],c=L?L.checks:{};
+    if(!first||k<first||k>today||(k===today&&!Object.values(c).some(Boolean)))continue;
+    sum.pages+=L?parseInt(L.pages)||0:0;
+    rowsFor(d).filter(r=>r.study).forEach(r=>{const ok=!!c[r.id],v=sum.subj[r.subject]||(sum.subj[r.subject]=[0,0]);
+      sum.all++;v[1]++;if(ok){sum.done++;v[0]++}else sum.miss[r.task]=(sum.miss[r.task]||0)+1})}
+  sum.pct=sum.all?Math.round(sum.done/sum.all*100):null;return sum}
+function renderTrend(){
+  const first=Object.keys(S.logs).filter(k=>Object.values(S.logs[k].checks).some(Boolean)).sort()[0];
+  const weeks=[3,2,1,0].map(n=>{const e=new Date(cur);e.setDate(e.getDate()-7*n);return{e,...weekSum(e,first)}});
+  const now=weeks[3],last=weeks[2];
+  if(now.pct===null){$('#trend').innerHTML='<p class="msg">체크를 시작하면 분석이 나타나요.</p>';return}
+  const diff=last.pct===null?null:now.pct-last.pct;
+  const head=diff===null?'비교할 지난주 기록이 아직 없어요.':diff>0?`지난주보다 ${diff}%p 올랐어요.`:diff<0?`지난주보다 ${-diff}%p 내려갔어요.`:'지난주와 같아요.';
+  const miss=Object.entries(now.miss).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $('#trend').innerHTML=`<span class="pct">${now.pct}%</span> <span class="msg">최근 7일 · ${head}</span>
+    <div class="week" style="margin:10px 0">${weeks.map(w=>`<div><span>${w.pct===null?'-':w.pct+'%'}</span><div class="bw"><div class="b" style="height:${w.pct||0}%"></div></div><span>~${w.e.getMonth()+1}/${w.e.getDate()}</span></div>`).join('')}</div>
+    <table><tr><th>과목</th><th>지난주</th><th>최근 7일</th></tr>${Object.keys(SUBJ).filter(k=>now.subj[k]).map(k=>{const f=v=>v?Math.round(v[0]/v[1]*100)+'%':'-';return`<tr><td>${chip(k)}</td><td>${f(last.subj[k])}</td><td><b>${f(now.subj[k])}</b></td></tr>`}).join('')}</table>
+    <p style="margin-top:10px"><b>자주 놓친 일</b><br>${miss.length?miss.map(([t,n])=>`${esc(t)} (${n}번)`).join('<br>'):'없어요. 모두 해냈어요!'}</p>
+    <p class="msg" style="margin-top:8px">읽은 쪽수: 지난주 ${last.pages}쪽 → 최근 7일 ${now.pages}쪽</p>`}
+
+/* 일일 기록 */
+const FIELDS={math:'수학',word:'단어',grammar:'문법',bimun:'비문학',pages:'읽은 쪽수',memo:'소감',parent:'부모님'};
+let weekPage=0;
+const monday=k=>{const [y,m,d]=k.split('-').map(Number),x=new Date(y,m-1,d);x.setDate(x.getDate()-(x.getDay()+6)%7);return fmt(x)};
+function renderDays(){
+  const keys=Object.keys(S.logs).filter(k=>{const L=S.logs[k];return Object.values(L.checks).some(Boolean)||Object.keys(FIELDS).some(f=>L[f])}).sort().reverse();
+  const weeks=[...new Set(keys.map(monday))];
+  weekPage=Math.max(0,Math.min(weekPage,weeks.length-1));
+  $('#weekNav').style.display=weeks.length?'flex':'none';
+  if(weeks.length){const [y,m,d]=weeks[weekPage].split('-').map(Number),e=new Date(y,m-1,d+6);$('#weekLabel').textContent=`${m}/${d} ~ ${e.getMonth()+1}/${e.getDate()}`}
+  $('#olderWeek').disabled=weekPage>=weeks.length-1;$('#newerWeek').disabled=weekPage===0;
+  $('#dayList').innerHTML=keys.filter(k=>monday(k)===weeks[weekPage]).map(k=>{const [y,m,dd]=k.split('-').map(Number),d=new Date(y,m-1,dd),L=S.logs[k],p=rate(d);
+    const done=rowsFor(d).filter(r=>r.study&&L.checks[r.id]).map(r=>esc(r.task)).join(', ');
+    return`<details class="day"><summary><b>${m}월 ${dd}일 (${WK[d.getDay()]})</b> <small>${p===null?'쉬는 날':'달성 '+p+'%'}</small></summary><div>
+      ${done?`<br><small>한 일: ${done}</small>`:''}${Object.keys(FIELDS).filter(f=>L[f]).map(f=>`<br>${FIELDS[f]}: ${esc(L[f])}`).join('')}
+      <br><button class="btn sm" data-day="${k}" style="margin-top:8px">이 날짜 열기</button></div></details>`}).join('')||'<p class="msg">아직 기록이 없어요.</p>'}
+$('#olderWeek').onclick=()=>{weekPage++;renderDays()};
+$('#newerWeek').onclick=()=>{weekPage--;renderDays()};
+$('#dayList').addEventListener('click',e=>{const k=e.target.dataset.day;if(!k)return;const [y,m,d]=k.split('-').map(Number);cur=new Date(y,m-1,d);$('#tabs [data-t=today]').click();window.scrollTo(0,0)});
+
+/* 보상 */
+const LEVELS=[[0,'새싹'],[500,'견습 기사'],[1500,'기사'],[3000,'용사'],[4500,'영웅'],[6000,'전설']];
+function initRewards(){if(!S.spent)S.spent=[];if(!S.rewards)S.rewards=[{name:'게임·유튜브 30분',cost:100},{name:'치킨·피자',cost:600},{name:'갖고 싶은 것 하나',cost:3000}]}
+function score(){
+  let pts=0,streak=0,best=0,perfect=0,pages=0;const weeks={},today=fmt(new Date()),first=Object.keys(S.logs).sort()[0];
+  if(first){const [y,m,dd]=first.split('-').map(Number);
+    for(const d=new Date(y,m-1,dd);fmt(d)<=today;d.setDate(d.getDate()+1)){const k=fmt(d),L=S.logs[k],p=rate(d);
+      if(L){pts+=rowsFor(d).filter(r=>r.study&&L.checks[r.id]).length*10;pages+=parseInt(L.pages)||0}
+      if(p===100){pts+=30;perfect++;best=Math.max(best,++streak);if(d.getDay()!==0){const w=monday(k);weeks[w]=(weeks[w]||0)+1}}
+      else if(p!==null)streak=0}}
+  const missions=Object.values(weeks).filter(n=>n>=4).length,books=S.books.filter(b=>b.end).length;
+  const badges=[['🌱','첫 100%',perfect>=1],['🔥','3일 연속',best>=3],['⚡','7일 연속',best>=7],['👑','14일 연속',best>=14],['🎯','주간 미션',missions>=1],['📘','첫 책 완독',books>=1],['📚','책 5권',books>=5],['🏔️','1000쪽 돌파',pages>=1000]];
+  pts+=missions*100+books*50+badges.filter(b=>b[2]).length*50;
+  return{total:pts,left:pts-S.spent.reduce((a,x)=>a+Number(x.cost),0),badges}}
+function renderRewards(){
+  initRewards();const {total,left,badges}=score();
+  let i=0;while(i<LEVELS.length-1&&total>=LEVELS[i+1][0])i++;
+  const next=LEVELS[i+1],pc=next?(total-LEVELS[i][0])/(next[0]-LEVELS[i][0])*100:100;
+  $('#levelBox').innerHTML=`<h2>Lv.${i+1} ${LEVELS[i][1]}</h2><span class="pct">${left}P</span> <span class="msg">쓸 수 있는 포인트 · 모은 포인트 ${total}P</span><div class="bar"><div class="fill" style="width:${pc}%"></div></div><div class="msg">${next?`${next[1]}까지 ${next[0]-total}P`:'최고 레벨 달성!'}</div>`;
+  $('#badgeList').innerHTML=badges.map(([ic,n,ok])=>`<div class="${ok?'':'off'}"><b>${ic}</b>${n}</div>`).join('');
+  $('#shop').innerHTML=S.rewards.map((r,i)=>`<div class="book"><div><b>${esc(r.name)}</b><br><small>${Number(r.cost)}P</small></div><button class="btn primary sm" data-buy="${i}" ${left<r.cost?'disabled':''}>사용하기</button></div>`).join('')||'<p class="msg">부모님 설정에서 보상을 추가하세요.</p>';
+  $('#spentList').innerHTML=S.spent.map((x,i)=>`<div class="book"><div>${esc(x.name)} <small>${esc(x.date)} · -${Number(x.cost)}P</small></div><button class="btn sm" data-undo="${i}">취소</button></div>`).join('')||'<p class="msg">아직 사용한 보상이 없어요.</p>';
+  $('#rewardEdit').innerHTML=S.rewards.map((r,i)=>`<div class="book"><div>${esc(r.name)} <small>${Number(r.cost)}P</small></div><button class="btn danger sm" data-rdel="${i}">삭제</button></div>`).join('')}
+$('#reward').addEventListener('click',e=>{const d=e.target.dataset;
+  if(d.buy!==undefined){const r=S.rewards[d.buy];if(score().left<r.cost||!confirm(`${r.name} (${r.cost}P)\n부모님께 보여드리고 확인을 받으세요.`))return;S.spent.unshift({name:r.name,cost:r.cost,date:fmt(new Date())})}
+  else if(d.undo!==undefined){if(!confirm('이 사용 기록을 취소하고 포인트를 돌려줄까요?'))return;S.spent.splice(+d.undo,1)}
+  else if(d.rdel!==undefined){if(!confirm('이 보상을 삭제할까요?'))return;S.rewards.splice(+d.rdel,1)}
+  else if(e.target.id==='addReward'){const name=$('#rName').value.trim(),cost=parseInt($('#rCost').value);if(!name||!(cost>0)){alert('보상 이름과 포인트를 입력해주세요');return}S.rewards.push({name,cost});$('#rName').value=$('#rCost').value=''}
+  else return;save();renderRewards()});
+let toastTimer;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1500)}
+
+/* 탭 */
+$('#tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('active',s.id===t));renderAll()});
+function renderAll(){addLinks();renderTrend();renderDays();renderRewards();renderToday();renderSched();renderMats();renderBooks();renderStats()}
+/* 기기 간 동기화 */
+const SYNC_URL='여기에_웹앱_URL_붙여넣기';
+const SKEY=KEY+'_sync',PKEY=KEY+'_pw';
+let syncAt=Number(localStorage.getItem(SKEY))||null,timer=null,pushing=false,dirty=false;
+function syncOn(){return /^https:\/\/script\.google\.com\//.test(SYNC_URL)}
+function pw(){let p=localStorage.getItem(PKEY);if(!p){p=(prompt('기기 연결 비밀번호를 입력하세요')||'').trim();if(p)localStorage.setItem(PKEY,p)}return p}
+function st(t){const el=$('#syncState');if(el)el.textContent=t?'· '+t:''}
+function setLocal(data,at){S=data;syncAt=at;localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(SKEY,String(at));renderAll()}
+function badPw(){localStorage.removeItem(PKEY);st('비밀번호가 틀렸어요 (새로고침 후 다시 입력)')}
+function queuePush(){if(!syncOn())return;dirty=true;clearTimeout(timer);timer=setTimeout(push,1200);st('저장 중…')}
+async function push(){
+  timer=null;if(pushing){timer=setTimeout(push,800);return}
+  const p=pw();if(!p){st('연결 안 됨');return}
+  pushing=true;dirty=false;
+  try{
+    const r=await fetch(SYNC_URL,{method:'POST',body:JSON.stringify({key:p,baseAt:syncAt,data:S})});
+    const j=await r.json();
+    if(j.ok){syncAt=j.updatedAt;localStorage.setItem(SKEY,String(syncAt));st('저장됨 ✓')}
+    else if(j.error==='conflict'&&valid(j.data)){setLocal(j.data,j.updatedAt);alert('다른 기기에서 먼저 바뀐 내용이 있어서 최신 내용으로 바꿨어요. 방금 한 체크나 입력을 한 번만 다시 해주세요.');st('최신 내용 불러옴')}
+    else if(j.error==='key')badPw();
+    else{dirty=true;st('저장 실패')}
+  }catch(e){dirty=true;st('오프라인 · 연결되면 다시 저장해요')}
+  pushing=false;
+}
+async function pull(){
+  if(!syncOn()||dirty||pushing||timer)return;
+  const p=pw();if(!p){st('연결 안 됨');return}
+  try{
+    const r=await fetch(SYNC_URL+'?key='+encodeURIComponent(p)+'&t='+Date.now());
+    const j=await r.json();
+    if(!j.ok){if(j.error==='key')badPw();return}
+    if(dirty||pushing||timer)return;
+    if(!j.updatedAt){queuePush();return}
+    if(j.updatedAt!==syncAt&&valid(j.data))setLocal(j.data,j.updatedAt);
+    st('동기화됨 ✓');
+  }catch(e){st('오프라인')}
+}
+function sync(){if(dirty){clearTimeout(timer);push()}else pull()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+window.addEventListener('online',sync);
+setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('input,textarea,select'))pull()},60000);
+
+keepRows();
+renderAll();
+pull();
 </script>
 </body>
 </html>
