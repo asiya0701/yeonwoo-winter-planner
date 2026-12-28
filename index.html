@@ -91,12 +91,15 @@ th{color:var(--sub);font-weight:600;font-size:.8rem}
 
 <main>
 <!-- 오늘 -->
-  /* 2027 겨울방학 EBS 시간표 (한 번만 적용) */
-SUBJ.soc={name:'사회',color:'#f59e0b'};
-SUBJ.sci={name:'과학',color:'#10b981'};
+/* ===== 2027 겨울방학 EBS 시간표 + 진도표 ===== */
+SUBJ.soc={name:'사회',color:'#ef4444'};
+SUBJ.sci={name:'과학',color:'#06b6d4'};
 SUBJ.all={name:'전과목',color:'#64748b'};
 document.querySelector('[data-f=math]').previousElementSibling.textContent='EBS 수학 (몇 강까지?)';
 document.querySelector('[data-f=grammar]').previousElementSibling.textContent='EBS 영어 (몇 강까지?)';
+document.querySelector('#mats .tip')?.remove();
+
+/* 시간표·교재 바꾸기 (한 번만 실행) */
 (function(){
   if(S.planVer>=2)return;
   keepRows();
@@ -110,7 +113,7 @@ document.querySelector('[data-f=grammar]').previousElementSibling.textContent='E
     m('m_eeng','eng','EBS 영어','EBS 중학 신입생 예비과정 영어','01~20강, 여유 있으면 28강까지',E+'100005153'),
     m('m_sci','sci','EBS 과학','EBS 중학 신입생 예비과정 과학','01~23강',E+'100006129'),
     m('m_soc','soc','EBS 사회','EBS 중학 신입생 예비과정 사회','01~24강',E+'100006125'),
-    m('m_kor','kor','EBS 국어','EBS 중학 신입생 예비과정 국어','01~22강 (문학·읽기)',E+'100006131'),
+    m('m_kor','kor','EBS 국어','EBS 중학 신입생 예비과정 국어','01~22강',E+'100006131'),
     old('m_word')||m('m_word','eng','영어 단어 앱','워드마스터 중등 BASIC (학습앱)','매일 정해진 분량'),
     old('m_read')||m('m_read','kor','독서','자유 독서','다 읽으면 독서기록 탭에 기록'),
     m('m_bimun','kor','국어 비문학 문제집','초고필 비문학 독해 1','하루 1지문')
@@ -143,6 +146,55 @@ document.querySelector('[data-f=grammar]').previousElementSibling.textContent='E
   localStorage.setItem(KEY,JSON.stringify(S));
   setTimeout(()=>{if(S.planVer>=2)save()},3000);
 })();
+
+/* 날짜별 강 번호 (평일 과목당 1강, 2/5·2/8 설 연휴) */
+const OFF=['2027-02-05','2027-02-08'];
+const LEC={w02:27,w03:27,w04:28,w05:23,w06:24,w07:22};
+function lessonNo(d){
+  const k=fmt(d),g=d.getDay();
+  if(k<'2027-01-18'||k>'2027-02-26'||OFF.includes(k)||g===0||g===6)return 0;
+  let n=0;
+  for(const x=new Date(2027,0,18);fmt(x)<=k;x.setDate(x.getDate()+1)){const gx=x.getDay();if(gx&&gx<6&&!OFF.includes(fmt(x)))n++}
+  return n;
+}
+const _rowsFor=rowsFor;
+rowsFor=function(d){return OFF.includes(fmt(d))?S.schedule.sunday:_rowsFor(d)};
+const _renderToday=renderToday;
+renderToday=function(){
+  _renderToday();
+  if(OFF.includes(fmt(cur))){$('#dateLabel').textContent+=' · 설 연휴';$('#msg').textContent='설 연휴! 푹 쉬어요.';return}
+  const n=lessonNo(cur);if(!n)return;
+  document.querySelectorAll('#checklist input[data-id]').forEach(cb=>{
+    const id=cb.dataset.id,max=LEC[id];if(!max)return;
+    const t=cb.parentElement.querySelector('.task'),s=document.createElement('b');
+    s.style.color='var(--main)';
+    if(id==='w03')s.textContent=n>max?' · 오답 복습':` · ${n}강 문제`;
+    else s.textContent=n>max?' · 복습':` · ${n}강`+(id==='w04'&&n===20?' (1학기 핵심 끝!)':'')+(n===max?(id==='w04'?' (목표 완료!)':' (완강!)'):'');
+    t.insertBefore(s,t.firstChild.nextSibling);
+  });
+};
+const _renderStats=renderStats;
+renderStats=function(){_renderStats();$('#statBox').innerHTML=$('#statBox').innerHTML.replace('단꿈e 수학 진도','EBS 수학 진도')};
+
+/* 시간표 탭에 주차별 진도표 */
+(function(){
+  const W=[
+    ['1주','1/18~1/22','2027-01-18','2027-01-24','1~5','1~5','1~5','1~5','1~5'],
+    ['2주','1/25~1/29','2027-01-25','2027-01-31','6~10','6~10','6~10','6~10','6~10'],
+    ['3주','2/1~2/4','2027-02-01','2027-02-07','11~14','11~14','11~14','11~14','11~14'],
+    ['4주','2/9~2/12','2027-02-08','2027-02-14','15~18','15~18','15~18','15~18','15~18'],
+    ['5주','2/15~2/19','2027-02-15','2027-02-21','19~23','19~20 ✅<br>이어서 21~23','19~23','19~23 ✅','19~22 ✅'],
+    ['6주','2/22~2/26','2027-02-22','2027-03-01','24~27 ✅','24~28','24 ✅','복습','복습']
+  ];
+  const today=fmt(new Date());
+  $('#sched').insertAdjacentHTML('beforeend',`<div class="card"><h2>EBS 주차별 진도표</h2>
+    <p class="msg" style="margin-bottom:8px">수학 01~27강 · 영어 01~20강(여유 있으면 28강) · 사회 01~24강 · 과학 01~23강 · 국어 01~22강</p>
+    <div class="tablewrap"><table><tr><th>주차</th><th>날짜</th><th>수학</th><th>영어</th><th>사회</th><th>과학</th><th>국어</th></tr>
+    ${W.map(w=>`<tr style="${today>=w[2]&&today<=w[3]?'background:#eef2ff;font-weight:700':''}"><td>${w[0]}</td><td>${w[1]}</td>${w.slice(4).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}
+    </table></div>
+    <p class="msg" style="margin-top:8px">3주는 설 연휴(2/5), 4주는 대체공휴일(2/8) 때문에 4일씩이에요. 토요일에는 밀린 강의를 보충해요.</p></div>`);
+})();
+
 
 <section id="today" class="tab active">
   <div class="card datebar">
