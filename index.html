@@ -91,6 +91,59 @@ th{color:var(--sub);font-weight:600;font-size:.8rem}
 
 <main>
 <!-- 오늘 -->
+  /* 2027 겨울방학 EBS 시간표 (한 번만 적용) */
+SUBJ.soc={name:'사회',color:'#f59e0b'};
+SUBJ.sci={name:'과학',color:'#10b981'};
+SUBJ.all={name:'전과목',color:'#64748b'};
+document.querySelector('[data-f=math]').previousElementSibling.textContent='EBS 수학 (몇 강까지?)';
+document.querySelector('[data-f=grammar]').previousElementSibling.textContent='EBS 영어 (몇 강까지?)';
+(function(){
+  if(S.planVer>=2)return;
+  keepRows();
+  const t=fmt(new Date());
+  if(S.logs[t]&&!Object.values(S.logs[t].checks||{}).some(Boolean))delete S.logs[t].rows;
+  const E='https://mid.ebs.co.kr/course/view?courseId=';
+  const old=id=>S.materials.find(x=>x.id===id);
+  const m=(id,subject,kind,name,note,url)=>({id,subject,kind,name,status:'done',note,url:url||''});
+  S.materials=[
+    m('m_math','math','EBS 수학','EBS 중학 신입생 예비과정 수학','01~27강 (1학기 범위)',E+'100005154'),
+    m('m_eeng','eng','EBS 영어','EBS 중학 신입생 예비과정 영어','01~20강, 여유 있으면 28강까지',E+'100005153'),
+    m('m_sci','sci','EBS 과학','EBS 중학 신입생 예비과정 과학','01~23강',E+'100006129'),
+    m('m_soc','soc','EBS 사회','EBS 중학 신입생 예비과정 사회','01~24강',E+'100006125'),
+    m('m_kor','kor','EBS 국어','EBS 중학 신입생 예비과정 국어','01~22강 (문학·읽기)',E+'100006131'),
+    old('m_word')||m('m_word','eng','영어 단어 앱','워드마스터 중등 BASIC (학습앱)','매일 정해진 분량'),
+    old('m_read')||m('m_read','kor','독서','자유 독서','다 읽으면 독서기록 탭에 기록'),
+    m('m_bimun','kor','국어 비문학 문제집','초고필 비문학 독해 1','하루 1지문')
+  ];
+  const r=(id,time,subject,task,study,mat)=>({id,time,subject,task,study:!!study,mat:mat||''});
+  S.schedule.weekday=[
+    r('w01','08:00','life','일어나기, 아침 먹기',0),
+    r('w02','09:00~09:25','math','EBS 수학',1,'m_math'),
+    r('w03','09:25~09:55','math','수학 교재 문제 풀기',1,'m_math'),
+    r('w04','10:05~10:30','eng','EBS 영어',1,'m_eeng'),
+    r('w05','10:40~11:05','sci','EBS 과학',1,'m_sci'),
+    r('w06','11:15~11:40','soc','EBS 사회',1,'m_soc'),
+    r('w07','11:50~12:15','kor','EBS 국어',1,'m_kor'),
+    r('w08','12:15~13:30','life','점심, 쉬기',0),
+    r('w09','13:30~14:30','kor','독서',1,'m_read'),
+    r('w10','14:30~16:00','life','자유 시간',0),
+    r('w11','16:00~16:30','eng','워드마스터 중등 BASIC',1,'m_word'),
+    r('w12','16:30~17:00','kor','초고필 비문학 1지문',1,'m_bimun'),
+    r('w13','19:30~19:50','eng','단어 복습 + 수학 오답 1~2문제',1,'m_word'),
+    r('w14','20:10','life','체크리스트 확인',1)
+  ];
+  S.schedule.saturday=[
+    r('s01','09:00~10:00','all','이번 주 밀린 EBS 강의 듣기 (없으면 복습)',1),
+    r('s02','10:00~10:40','math','이번 주 수학 오답 다시 풀기',1,'m_math'),
+    r('s03','10:40~11:10','eng','워드마스터 이번 주 단어 누적 복습',1,'m_word'),
+    r('s04','14:00~15:00','kor','독서',1,'m_read'),
+    r('s05','저녁','life','다음 주 계획 확인 (부모님과 함께)',1)
+  ];
+  S.planVer=2;
+  localStorage.setItem(KEY,JSON.stringify(S));
+  setTimeout(()=>{if(S.planVer>=2)save()},3000);
+})();
+
 <section id="today" class="tab active">
   <div class="card datebar">
     <button class="btn" id="prevDay">◀</button>
